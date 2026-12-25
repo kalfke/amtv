@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Checks the style and common mistakes of the Rust code before a commit: rustfmt and clippy.
+# It changes no files. To turn it on: git config core.hooksPath .githooks
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Also after a delete: another file can still need it.
+if git diff --cached --quiet --diff-filter=ACMRD -- '*.rs' Cargo.toml Cargo.lock; then
+    exit 0
+fi
+
+failed=0
+cargo fmt --check || { echo "rustfmt: run 'cargo fmt'" >&2; failed=1; }
+cargo clippy --quiet --all-targets -- -D warnings || { echo "clippy: see above" >&2; failed=1; }
+exit "$failed"

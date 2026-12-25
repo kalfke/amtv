@@ -45,4 +45,10 @@ cargo test                  # backend
 node --test ui/tests/*.js   # frontend, no packages necessary
 ```
 
+To check the style and common mistakes (`rustfmt` and `clippy`) before each commit, do this once for each clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 The fonts in `ui/fonts` have the SIL Open Font License.
